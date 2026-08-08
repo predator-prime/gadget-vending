@@ -29,6 +29,6 @@
     ".next/types/**/*.ts",
     ".next/dev/types/**/*.ts",
     "**/*.mts"
-, "context/CartContext.js"  ],
+, "context/CartContext.tsx"  ],
   "exclude": ["node_modules"]
 }
