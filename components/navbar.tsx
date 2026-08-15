@@ -37,6 +37,16 @@ const NAV_CATEGORIES = [
     href: '/catalog/screens', 
     description: '4K displays, OLED gaming & monitors' 
   },
+  { 
+    name: 'Audio', 
+    href: '/catalog/audio', 
+    description: 'Wireless earbuds, headphones & studio speakers' 
+  },
+  { 
+    name: 'Others', 
+    href: '/catalog/others', 
+    description: 'Miscellaneous electronics, parts & hardware gear' 
+  },
 ];
 
 export default function Navbar() {
@@ -168,9 +178,9 @@ export default function Navbar() {
       <div className="flex h-16 w-full items-center justify-between px-4 sm:px-6 lg:px-8 gap-4">
         
         {/* Brand Logo */}
-        <Link href="/" className="flex items-center gap-1 z-50 flex-shrink-0" onClick={closeAllMenus}>
-          <span className="text-xl font-black tracking-tighter text-primary">GADGET</span>
-          <span className="text-xl font-light tracking-tight text-foreground">VEND</span>
+        <Link href="/" className="flex flex-col z-50 flex-shrink-0 leading-tight" onClick={closeAllMenus}>
+          <span className="text-xl sm:text-2xl font-black tracking-tighter text-primary">FYNIE</span>
+          <span className="text-[9px] sm:text-[10px] font-medium tracking-wide uppercase text-foreground/70">GADGETS & ACCESSORIES</span>
         </Link>
 
         {/* MIDDLE SEARCH BAR (Responsive desktop & tablet) */}
@@ -346,22 +356,22 @@ export default function Navbar() {
       </div>
 
       {/* ========================================================================= */}
-      {/* DESKTOP FULL-WIDTH END-TO-END CATEGORIES DROPDOWN (Smooth Grid Animation)   */}
+      {/* DESKTOP FULL-SCREEN WIDTH CATEGORIES DROPDOWN                             */}
       {/* ========================================================================= */}
       <div 
-        className={`absolute inset-x-0 top-full bg-background/98 backdrop-blur-2xl border-b border-foreground/10 shadow-2xl hidden md:grid transition-all duration-300 ease-in-out ${
+        className={`absolute inset-x-0 top-full w-screen bg-background/98 backdrop-blur-2xl border-b border-foreground/10 shadow-2xl hidden md:grid transition-all duration-300 ease-in-out left-1/2 -translate-x-1/2 ${
           isCategoryOpen ? 'grid-rows-[1fr] opacity-100 py-6' : 'grid-rows-[0fr] opacity-0 py-0 border-none pointer-events-none'
         }`}
       >
-        <div className="overflow-hidden">
-          <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div className="overflow-hidden w-full">
+          <div className="w-full px-6 sm:px-8 lg:px-12">
             <div className="flex items-center justify-between mb-4">
               <span className="text-xs font-black uppercase tracking-wider text-foreground/40">
                 Explore All Gadget Categories
               </span>
             </div>
 
-            <div className="grid grid-cols-4 gap-4">
+            <div className="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-6 gap-4">
               {NAV_CATEGORIES.map((cat) => (
                 <Link
                   key={cat.name}

@@ -55,7 +55,8 @@ export default function HomePage() {
           },
           { 
             id: 'default-3', 
-            image_url: 'https://images.unsplash.com/photo-1526738549149-8e07eca6c147?q=80&w=2000&auto=format&fit=crop',
+            // Local file for the third slide (place your image in the public folder e.g., /power-banner.jpg)
+            image_url: '/fynie.jpg', 
             title: 'Next-Gen Power Solutions',
             subtitle: 'Stay charged anywhere you go with ultra-reliable power banks and fast-charging hardware.'
           }
@@ -108,14 +109,24 @@ export default function HomePage() {
       {/* Hero Section */}
       <section className="relative w-full rounded-3xl overflow-hidden p-8 md:p-16 flex flex-col items-start justify-center text-white shadow-2xl min-h-[450px]">
         <div className="absolute inset-0 z-0">
-          {heroSlides.map((slide, idx) => (
-            <div 
-              key={slide.id || idx}
-              className={`absolute inset-0 transition-opacity duration-1000 ease-in-out ${idx === currentIdx ? 'opacity-100' : 'opacity-0'}`}
-            >
-              <Image src={slide.image_url || slide.image} alt={slide.title || "Showcase"} fill className="object-cover" priority sizes="100vw" />
-            </div>
-          ))}
+          {heroSlides.map((slide, idx) => {
+            const slideImg = slide.image_url || slide.image;
+            const isLocal = slideImg?.startsWith('/');
+
+            return (
+              <div 
+                key={slide.id || idx}
+                className={`absolute inset-0 transition-opacity duration-1000 ease-in-out ${idx === currentIdx ? 'opacity-100' : 'opacity-0'}`}
+              >
+                {isLocal ? (
+                  // eslint-disable-next-line @next/next/no-img-element
+                  <img src={slideImg} alt={slide.title || "Showcase"} className="absolute inset-0 w-full h-full object-cover" />
+                ) : (
+                  <Image src={slideImg || 'https://images.unsplash.com/photo-1591337676887-a217a6970a8a?q=80&w=2000&auto=format&fit=crop'} alt={slide.title || "Showcase"} fill className="object-cover" priority={idx === 0} sizes="100vw" />
+                )}
+              </div>
+            );
+          })}
           <div className="absolute inset-0 bg-gradient-to-r from-black/80 via-black/50 to-transparent z-10" />
         </div>
         

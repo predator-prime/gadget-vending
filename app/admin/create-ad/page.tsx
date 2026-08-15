@@ -4,7 +4,7 @@ import { useState, useEffect } from 'react';
 import { supabase } from '@/lib/supabase';
 import { ChevronDown, Upload, X } from 'lucide-react';
 
-const AD_TYPES = ['Phones', 'Laptops', 'Powerbanks', 'Screens'];
+const AD_TYPES = ['Phones', 'Laptops', 'Powerbanks', 'Screens', 'Audio', 'Others'];
 const CONDITIONS = ['New', 'Used - Like New', 'Used - Good'];
 const RAM_OPTIONS = ['512MB', '1GB', '2GB', '3GB', '4GB', '6GB', '8GB', '12GB', '16GB', '24GB', '32GB', '64GB'];
 const STORAGE_OPTIONS = ['64GB', '128GB', '256GB', '512GB', '1TB', '2TB', '4TB', '8TB'];
@@ -33,6 +33,8 @@ const BRAND_MAP: Record<string, string[]> = {
   Phones: ['Apple', 'Samsung', 'Tecno', 'Infinix', 'Oppo', 'Redmi', 'OnePlus', 'Google Pixel', 'Other'],
   Laptops: ['Asus', 'Apple', 'HP', 'Dell', 'Microsoft', 'Lenovo', 'Alienware', 'Other'],
   Powerbanks: ['Oraimo', 'Itel', 'Anker', 'Baseus', 'Xiaomi', 'Other'],
+  Audio: ['JBL', 'Sony', 'Apple', 'Bose', 'Oraimo', 'Marshall', 'Anker', 'Other'],
+  Others: ['Other'],
 };
 
 const CATEGORY_FIELDS: Record<string, string[]> = {
@@ -40,6 +42,8 @@ const CATEGORY_FIELDS: Record<string, string[]> = {
   Laptops: ['brand', 'processor', 'ram', 'storage', 'finish', 'condition', 'os', 'screen_size', 'screen_resolution'],
   Powerbanks: ['brand', 'condition'],
   Screens: ['condition', 'screen_size', 'screen_resolution'],
+  Audio: ['brand', 'condition'],
+  Others: ['condition'],
 };
 
 export default function CreateAd() {
