@@ -179,8 +179,8 @@ export default function ProductDetails({ params }: { params: Promise<{ category:
   };
 
   // WhatsApp & Phone formatting details
-  const rawPhone = ad.phone || '+2348000000000';
-  const whatsappNumber = '2349032799667';
+  const rawPhone = ad.phone || '+2349032788116';
+  const whatsappNumber = '2349032788116';
   const whatsappMessage = encodeURIComponent(`Hello, I am interested in your listing: ${ad.title} (₦${Number(ad.price || 0).toLocaleString()})`);
 
   return (
